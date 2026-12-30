@@ -1,0 +1,43 @@
+<div class="notification-container">
+
+  @for (
+    notification of notificationService.notifications();
+    track notification.id
+  ) {
+
+    <div
+      [class]="'notification notification--' + notification.type"
+      [attr.role]="notification.type === 'error' ? 'alert' : 'status'"
+    >
+
+      <lucide-icon
+        [img]="icons[notification.type]"
+        [size]="22"
+        class="notification-icon"
+      />
+
+      <div class="notification-content">
+
+        <strong>
+          {{ titles[notification.type] }}
+        </strong>
+
+        <span>
+          {{ notification.message }}
+        </span>
+
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Fechar notificação"
+        (click)="remove(notification.id)"
+      >
+        <lucide-icon [img]="closeIcon" [size]="16"/>
+      </button>
+
+    </div>
+  }
+
+</div>

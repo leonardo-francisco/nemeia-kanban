@@ -1,0 +1,114 @@
+<div class="main-layout">
+
+  <header class="header">
+
+    <div class="brand">
+
+      <lucide-icon
+        [img]="logoIcon"
+        [size]="26"
+      />
+
+      <h1>Nemeia<span>.Kanban</span></h1>
+
+    </div>
+
+    <div class="header-actions">
+
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Notifications"
+        (click)="showNotifications()"
+      >
+        <lucide-icon
+          [img]="bellIcon"
+          [size]="21"
+        />
+      </button>
+
+      <div class="header-divider"></div>
+
+      <div
+        class="user-menu"
+        (click)="$event.stopPropagation()"
+      >
+
+        <button
+          type="button"
+          class="user-trigger"
+          [attr.aria-expanded]="menuOpen()"
+          (click)="toggleMenu()"
+        >
+
+          <app-avatar
+            [name]="authService.userName()"
+            [imageUrl]="
+              authService.currentUser()?.avatarUrl ?? null
+            "
+            size="md"
+          />
+
+          <div class="user-details">
+
+            <strong>
+              {{ authService.userName() || 'Guest' }}
+            </strong>
+
+            <span>My account</span>
+
+          </div>
+
+          <lucide-icon
+            [img]="chevronIcon"
+            [size]="16"
+          />
+
+        </button>
+
+        @if (menuOpen()) {
+
+          <div class="dropdown animate-fade-in">
+
+            <div class="dropdown-header">
+
+              <strong>
+                {{ authService.userName() || 'Guest' }}
+              </strong>
+
+              <span>
+                {{ authService.userEmail() }}
+              </span>
+
+            </div>
+
+            <button
+              type="button"
+              class="dropdown-item logout"
+              (click)="logout()"
+            >
+
+              <lucide-icon
+                [img]="logoutIcon"
+                [size]="17"
+              />
+
+              Sign out
+
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

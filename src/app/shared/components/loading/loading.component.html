@@ -1,0 +1,11 @@
+<div
+  class="loading"
+  [class.loading--overlay]="overlay()"
+  role="status"
+>
+  <div [class]="'spinner spinner--' + size()"></div>
+
+  @if (message()) {
+    <span>{{ message() }}</span>
+  }
+</div>

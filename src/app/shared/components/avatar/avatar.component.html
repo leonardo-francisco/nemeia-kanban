@@ -1,0 +1,18 @@
+<div
+  [class]="'avatar avatar--' + size()"
+  [attr.title]="name()"
+  [attr.aria-label]="name() || 'Usuário'"
+  role="img"
+>
+  @if (showImage()) {
+    <img
+      [src]="imageUrl()"
+      alt=""
+      (error)="handleImageError()"
+    />
+  } @else {
+    <span aria-hidden="true">
+      {{ initials() }}
+    </span>
+  }
+</div>

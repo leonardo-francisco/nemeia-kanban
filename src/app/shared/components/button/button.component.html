@@ -1,0 +1,14 @@
+<button
+  [type]="type()"
+  [class]="'btn btn--' + variant() + ' btn--' + size()"
+  [class.btn--full]="fullWidth()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading()"
+  (click)="clicked.emit($event)"
+>
+  @if (loading()) {
+    <span class="spinner" aria-hidden="true"></span>
+  }
+
+  <ng-content></ng-content>
+</button>

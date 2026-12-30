@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-height: 500px;
+
+  padding: 16px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  h3 {
+    font-size: var(--font-md);
+    font-weight: var(--font-semibold);
+  }
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.task-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+
+  color: var(--text-secondary);
+  font-size: var(--font-xs);
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+
+  color: var(--text-secondary);
+
+  &:hover {
+    background: var(--bg-tertiary);
+    color: var(--primary);
+  }
+}
+
+.column-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-height: 100px;
+  flex: 1;
+}
+
+.empty-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100px;
+
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-md);
+
+  color: var(--text-secondary);
+  font-size: var(--font-xs);
+}
+
+.add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 12px;
+
+  background: transparent;
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-md);
+
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+
+  &:hover {
+    background: var(--primary-muted);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+.cdk-drop-list-dragging {
+  border-radius: var(--radius-md);
+}

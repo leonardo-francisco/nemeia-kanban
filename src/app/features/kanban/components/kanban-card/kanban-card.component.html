@@ -1,0 +1,114 @@
+<article class="kanban-card">
+
+  <div class="card-header">
+
+    <h4>{{ card().title }}</h4>
+
+    <div class="card-menu">
+
+      <button
+        type="button"
+        class="menu-button"
+        aria-label="Task options"
+        [attr.aria-expanded]="menuOpen()"
+        (pointerdown)="$event.stopPropagation()"
+        (click)="toggleMenu($event)"
+      >
+        <lucide-icon
+          [img]="menuIcon"
+          [size]="18"
+        />
+      </button>
+
+      @if (menuOpen()) {
+
+        <div
+          class="dropdown"
+          (pointerdown)="$event.stopPropagation()"
+          (click)="$event.stopPropagation()"
+        >
+
+          <button type="button" (click)="edit()">
+
+            <lucide-icon
+              [img]="editIcon"
+              [size]="15"
+            />
+
+            Edit task
+
+          </button>
+
+          <button
+            type="button"
+            class="delete"
+            (click)="delete()"
+          >
+
+            <lucide-icon
+              [img]="deleteIcon"
+              [size]="15"
+            />
+
+            Delete task
+
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+  @if (card().description) {
+
+    <p class="description">
+      {{ card().description }}
+    </p>
+
+  }
+
+  <div class="card-priority">
+
+    <span
+      [class]="'priority priority--' + priorityClass()"
+    >
+      {{ priorityLabel() }}
+    </span>
+
+  </div>
+
+  <footer class="card-footer">
+
+    <div class="due-date">
+
+      <lucide-icon
+        [img]="calendarIcon"
+        [size]="15"
+      />
+
+      @if (card().dueDate) {
+
+        <span>
+          {{ card().dueDate | date:'MMM dd':'UTC' }}
+        </span>
+
+      } @else {
+
+        <span>No due date</span>
+
+      }
+
+    </div>
+
+    <lucide-icon
+      [img]="userIcon"
+      [size]="19"
+      class="assignee"
+    />
+
+  </footer>
+
+</article>

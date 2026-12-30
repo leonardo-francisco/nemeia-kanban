@@ -1,0 +1,31 @@
+<div class="empty-state">
+
+  <div class="empty-icon">
+    <lucide-icon
+      [img]="icon()"
+      [size]="36"
+    />
+  </div>
+
+  <h3>{{ title() }}</h3>
+
+  @if (description()) {
+    <p>{{ description() }}</p>
+  }
+
+  @if (actionText()) {
+
+    <app-button (clicked)="action.emit()">
+
+      <lucide-icon
+        [img]="plusIcon"
+        [size]="16"
+      />
+
+      {{ actionText() }}
+
+    </app-button>
+
+  }
+
+</div>

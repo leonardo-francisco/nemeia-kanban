@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.auth-layout {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100dvh;
+  padding: 32px 16px;
+
+  background: var(--bg-primary);
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.background-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+  filter: blur(120px);
+
+  pointer-events: none;
+  z-index: -1;
+
+  &--top {
+    top: -250px;
+    right: -150px;
+
+    background: rgba(124, 58, 237, 0.15);
+  }
+
+  &--bottom {
+    bottom: -250px;
+    left: -150px;
+
+    background: rgba(96, 165, 250, 0.08);
+  }
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--spacing-2xl);
+
+  width: 100%;
+  max-width: var(--auth-card-width);
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--spacing-md);
+
+  text-align: center;
+
+  h1 {
+    font-size: 28px;
+    font-weight: var(--font-bold);
+    letter-spacing: -1px;
+
+    span {
+      color: var(--primary);
+    }
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+  }
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark),
+    var(--primary-hover)
+  );
+
+  color: #ffffff;
+
+  border-radius: var(--radius-xl);
+
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25);
+}
+
+.auth-content {
+  width: 100%;
+
+  padding: 32px;
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-footer {
+  color: var(--text-secondary);
+  font-size: var(--font-xs);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .auth-content {
+    padding: 24px;
+  }
+
+  .auth-container {
+    gap: var(--spacing-xl);
+  }
+
+  .auth-brand h1 {
+    font-size: 24px;
+  }
+}

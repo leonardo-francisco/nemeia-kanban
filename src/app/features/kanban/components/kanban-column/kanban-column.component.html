@@ -1,0 +1,77 @@
+<section class="kanban-column">
+
+  <header class="column-header">
+
+    <div class="column-title">
+
+      <span
+        class="status-dot"
+        [style.background-color]="column().color"
+      ></span>
+
+      <h3>{{ column().name }}</h3>
+
+      <span class="task-count">
+        {{ column().cards.length }}
+      </span>
+
+    </div>
+
+    <button
+      type="button"
+      class="add-button"
+      aria-label="Add task"
+      (click)="added.emit(column().id)"
+    >
+      <lucide-icon
+        [img]="plusIcon"
+        [size]="19"
+      />
+    </button>
+
+  </header>
+
+  <div
+    class="column-cards"
+    cdkDropList
+    [id]="column().id"
+    [cdkDropListData]="column().cards"
+    (cdkDropListDropped)="dropped.emit($event)"
+  >
+
+    @for (card of column().cards; track card.id) {
+
+      <app-kanban-card
+        cdkDrag
+        [cdkDragData]="card"
+        [card]="card"
+        (edited)="edited.emit($event)"
+        (deleted)="deleted.emit($event)"
+      />
+
+    } @empty {
+
+      <div class="empty-column">
+        Drop tasks here
+      </div>
+
+    }
+
+  </div>
+
+  <button
+    type="button"
+    class="add-card"
+    (click)="added.emit(column().id)"
+  >
+
+    <lucide-icon
+      [img]="plusIcon"
+      [size]="16"
+    />
+
+    Add card
+
+  </button>
+
+</section>

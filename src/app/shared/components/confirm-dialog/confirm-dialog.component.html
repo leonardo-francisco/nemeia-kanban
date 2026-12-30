@@ -1,0 +1,44 @@
+<app-modal
+  [title]="title()"
+  [isOpen]="isOpen()"
+  size="sm"
+  [closeOnBackdrop]="!loading()"
+  [closeOnEscape]="!loading()"
+  [showCloseButton]="!loading()"
+  (closed)="cancel()"
+>
+
+  <div class="confirmation-content">
+
+    <div class="warning-icon">
+      <lucide-icon
+        [img]="warningIcon"
+        [size]="28"
+      />
+    </div>
+
+    <p>{{ message() }}</p>
+
+  </div>
+
+  <div modal-footer class="actions">
+
+    <app-button
+      variant="secondary"
+      [disabled]="loading()"
+      (clicked)="cancel()"
+    >
+      {{ cancelText() }}
+    </app-button>
+
+    <app-button
+      [variant]="variant()"
+      [loading]="loading()"
+      (clicked)="confirm()"
+    >
+      {{ confirmText() }}
+    </app-button>
+
+  </div>
+
+</app-modal>

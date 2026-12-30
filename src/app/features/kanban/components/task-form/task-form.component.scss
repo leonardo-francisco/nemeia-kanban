@@ -1,0 +1,65 @@
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+
+  label {
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: var(--font-medium);
+  }
+
+  textarea,
+  select,
+  input {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px;
+
+    background: var(--bg-input);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    outline: none;
+
+    &:focus {
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-focus);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

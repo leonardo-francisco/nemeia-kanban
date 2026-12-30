@@ -1,0 +1,184 @@
+<div class="register">
+
+  <header class="register-header">
+
+    <h2>Create account</h2>
+
+    <p>Start organizing your work today.</p>
+
+  </header>
+
+  <form
+    [formGroup]="registerForm"
+    (ngSubmit)="onSubmit()"
+    class="register-form"
+    novalidate
+  >
+
+    <app-input
+      inputId="register-name"
+      label="Full name"
+      placeholder="Enter your full name"
+      autocomplete="name"
+      formControlName="fullName"
+      [error]="fullNameError"
+      [required]="true"
+    >
+
+      <lucide-icon
+        prefix
+        [img]="userIcon"
+        [size]="18"
+      />
+
+    </app-input>
+
+    <app-input
+      inputId="register-email"
+      label="Email address"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      formControlName="email"
+      [error]="emailError"
+      [required]="true"
+    >
+
+      <lucide-icon
+        prefix
+        [img]="mailIcon"
+        [size]="18"
+      />
+
+    </app-input>
+
+    <app-input
+      inputId="register-password"
+      label="Password"
+      type="password"
+      placeholder="Create a password"
+      autocomplete="new-password"
+      formControlName="password"
+      [error]="passwordError"
+      [required]="true"
+    >
+
+      <lucide-icon
+        prefix
+        [img]="lockIcon"
+        [size]="18"
+      />
+
+    </app-input>
+
+    @if (passwordValue()) {
+
+      <div class="password-strength animate-fade-in">
+
+        <div class="strength-header">
+
+          <span>Password requirements</span>
+
+          <strong [style.color]="passwordStrengthColor()">
+            {{ passwordStrengthLabel() }}
+          </strong>
+
+        </div>
+
+        <div class="strength-bar">
+
+          @for (segment of [1, 2, 3, 4, 5]; track segment) {
+
+            <div
+              class="strength-segment"
+              [style.background-color]="
+                segment <= passwordStrength()
+                  ? passwordStrengthColor()
+                  : 'var(--bg-tertiary)'
+              "
+            ></div>
+
+          }
+
+        </div>
+
+        <div class="password-requirements">
+
+          @for (
+            requirement of passwordRequirements();
+            track requirement.label
+          ) {
+
+            <div
+              class="requirement"
+              [class.requirement--valid]="requirement.valid"
+            >
+
+              <lucide-icon
+                [img]="requirement.valid ? checkIcon : xIcon"
+                [size]="14"
+              />
+
+              <span>{{ requirement.label }}</span>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+    <app-input
+      inputId="register-confirm-password"
+      label="Confirm password"
+      type="password"
+      placeholder="Confirm your password"
+      autocomplete="new-password"
+      formControlName="confirmPassword"
+      [error]="confirmPasswordError"
+      [required]="true"
+    >
+
+      <lucide-icon
+        prefix
+        [img]="lockIcon"
+        [size]="18"
+      />
+
+    </app-input>
+
+    <app-button
+      type="submit"
+      variant="primary"
+      size="lg"
+      [fullWidth]="true"
+      [loading]="isLoading()"
+    >
+
+      {{ isLoading() ? 'Creating account...' : 'Create Account' }}
+
+      @if (!isLoading()) {
+        <lucide-icon
+          [img]="arrowIcon"
+          [size]="18"
+        />
+      }
+
+    </app-button>
+
+  </form>
+
+  <div class="register-divider"></div>
+
+  <footer class="register-footer">
+
+    <span>Already have an account?</span>
+
+    <a routerLink="/login">Sign in</a>
+
+  </footer>
+
+</div>

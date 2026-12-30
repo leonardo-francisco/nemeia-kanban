@@ -1,0 +1,104 @@
+<div class="login">
+
+  <header class="login-header">
+
+    <h2>Welcome back</h2>
+
+    <p>Sign in to your account to continue.</p>
+
+  </header>
+
+  <form
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+    class="login-form"
+    novalidate
+  >
+
+    <app-input
+      inputId="login-email"
+      label="Email address"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      formControlName="email"
+      [error]="emailError"
+      [required]="true"
+    >
+
+      <lucide-icon
+        prefix
+        [img]="mailIcon"
+        [size]="18"
+      />
+
+    </app-input>
+
+    <app-input
+      inputId="login-password"
+      label="Password"
+      type="password"
+      placeholder="Enter your password"
+      autocomplete="current-password"
+      formControlName="password"
+      [error]="passwordError"
+      [required]="true"
+    >
+
+      <lucide-icon
+        prefix
+        [img]="lockIcon"
+        [size]="18"
+      />
+
+    </app-input>
+
+    <div class="form-options">
+
+      <label class="remember-me">
+
+        <input
+          type="checkbox"
+          formControlName="rememberMe"
+        />
+
+        <span>Remember me</span>
+
+      </label>
+
+    </div>
+
+    <app-button
+      type="submit"
+      variant="primary"
+      size="lg"
+      [fullWidth]="true"
+      [loading]="isLoading()"
+    >
+
+      {{ isLoading() ? 'Signing in...' : 'Sign In' }}
+
+      @if (!isLoading()) {
+        <lucide-icon
+          [img]="arrowIcon"
+          [size]="18"
+        />
+      }
+
+    </app-button>
+
+  </form>
+
+  <div class="login-divider"></div>
+
+  <footer class="login-footer">
+
+    <span>Don't have an account?</span>
+
+    <a routerLink="/register">
+      Create an account
+    </a>
+
+  </footer>
+
+</div>

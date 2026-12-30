@@ -1,0 +1,139 @@
+<div class="board-page">
+
+  <header class="board-header">
+
+    <div class="board-heading">
+
+      <div class="board-title">
+
+        <lucide-icon
+          [img]="boardIcon"
+          [size]="28"
+        />
+
+        <h1>
+          {{ store.board()?.name }}
+        </h1>
+
+      </div>
+
+      <p>
+        {{ store.board()?.description }}
+      </p>
+
+    </div>
+
+    <app-button
+      variant="primary"
+      (clicked)="openCreateTask()"
+    >
+
+      <lucide-icon
+        [img]="plusIcon"
+        [size]="18"
+      />
+
+      Nova tarefa
+
+    </app-button>
+
+  </header>
+
+  <section class="board-summary">
+
+    <div class="summary-item">
+
+      <lucide-icon
+        [img]="tasksIcon"
+        [size]="17"
+      />
+
+      <span>
+        {{ store.totalTasks() }} tarefas
+      </span>
+
+    </div>
+
+    <div class="summary-item completed">
+
+      <lucide-icon
+        [img]="completedIcon"
+        [size]="17"
+      />
+
+      <span>
+        {{ store.completedTasks() }} concluídas
+      </span>
+
+    </div>
+
+    <div class="progress-container">
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Board progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="store.progress()"
+      >
+
+        <div
+          class="progress-bar"
+          [style.width.%]="store.progress()"
+        ></div>
+
+      </div>
+
+      <span>{{ store.progress() }}%</span>
+
+    </div>
+
+  </section>
+
+  <section
+    class="kanban-board"
+    cdkDropListGroup
+  >
+
+    @for (
+      column of store.columns();
+      track column.id
+    ) {
+
+      <app-kanban-column
+        [column]="column"
+        (added)="openCreateTask($event)"
+        (edited)="openEditTask($event)"
+        (deleted)="openDeleteDialog($event)"
+        (dropped)="drop($event)"
+      />
+
+    }
+
+  </section>
+
+</div>
+
+<app-task-form
+  [isOpen]="showTaskForm()"
+  [card]="editingCard()"
+  [columns]="store.columns()"
+  [selectedColumnId]="selectedColumnId()"
+  (saved)="saveTask($event)"
+  (closed)="closeTaskForm()"
+/>
+
+<app-confirm-dialog
+  title="Delete Task"
+  [message]="
+    'Are you sure you want to delete &quot;' +
+    (deletingCard()?.title ?? '') +
+    '&quot;? This action cannot be undone.'
+  "
+  confirmText="Delete"
+  cancelText="Cancel"
+  [isOpen]="showDeleteDialog()"
+  (confirmed)="deleteTask()"
+  (cancelled)="closeDeleteDialog()"
+/>
