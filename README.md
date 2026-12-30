@@ -1,59 +1,145 @@
-# NemeiaKanban
+# Nemeia.Kanban — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.6.
+> Organize your work. Master your time.
 
-## Development server
+Nemeia.Kanban is a modern and intuitive task management application designed to help users organize their activities, manage priorities, and track their progress through a visual Kanban board.
 
-To start a local development server, run:
+Built with Angular 19 using Standalone Components, the application provides a clean, responsive dark interface focused on simplicity, usability, and productivity.
+
+## Features
+
+- User registration and authentication.
+- JWT-based authentication.
+- Interactive Kanban board.
+- Drag and drop task management.
+- Task creation, editing, and deletion.
+- Task priorities: Low, Medium, and High.
+- Due date management.
+- Task progress tracking.
+- Toast notifications.
+- Reusable UI components.
+- Responsive dark mode interface.
+- REST API integration.
+
+## Technologies
+
+- Angular 19
+- TypeScript
+- Angular Signals
+- Angular CDK
+- Reactive Forms
+- RxJS
+- SCSS
+- Lucide Angular
+- JWT Authentication
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── core/
+│   │   ├── guards/
+│   │   ├── interceptors/
+│   │   ├── models/
+│   │   ├── services/
+│   │   └── validators/
+│   ├── shared/
+│   │   └── components/
+│   ├── layouts/
+│   │   ├── auth-layout/
+│   │   └── main-layout/
+│   ├── features/
+│   │   ├── auth/
+│   │   │   ├── login/
+│   │   │   └── register/
+│   │   └── kanban/
+│   │       ├── components/
+│   │       ├── pages/
+│   │       └── services/
+│   ├── app.config.ts
+│   └── app.routes.ts
+├── environments/
+├── styles/
+└── styles.scss
+```
+
+## Architecture
+
+The frontend follows a modular, feature-based architecture using Angular Standalone Components, emphasizing separation of concerns, maintainability, and component reusability.
+
+- **Core:** Authentication, guards, interceptors, models, and services.
+- **Shared:** Reusable UI components.
+- **Layouts:** Authentication and main application layouts.
+- **Features:** Application-specific functionality.
+- **Styles:** Global design system, variables, animations, and utilities.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22
+- Angular CLI 19
+- Nemeia.Kanban Backend API
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment Configuration
+
+Configure the backend API URL in `src/environments/environment.development.ts`.
+
+```typescript
+export const environment = {
+  production: false,
+  enableDemoMode: false,
+  apiUrl: 'https://localhost:44306/api'
+};
+```
+
+Adjust the API URL according to your backend configuration.
+
+### Running the Application
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Production Build
 
 ```bash
-ng generate --help
+ng build --configuration production
 ```
 
-## Building
+## Backend Integration
 
-To build the project run:
+The application integrates with the Nemeia.Kanban REST API, developed using:
 
-```bash
-ng build
-```
+- .NET 10
+- Clean Architecture
+- Domain-Driven Design
+- CQRS and MediatR
+- Entity Framework Core
+- SQL Server
+- JWT Authentication
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Author
 
-## Running unit tests
+**Leonardo da Silva Francisco**
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Software Developer | .NET & Angular
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+Developed with passion for software engineering, clean architecture, and modern web development.
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Nemeia.Kanban — Keep it simple. Keep it organized.**
